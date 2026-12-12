@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremías Calvet | Full-Stack Software Engineer</title>
+<meta name="description" content="Full-stack software engineer from Argentina. Java, PHP, JavaScript/TypeScript, React, Kubernetes and AI-assisted development.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'>JC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --text: #18181b; --muted: #52525b; --faint: #71717a;
+    --border: #e4e4e7; --accent: #2563eb; --accent-soft: #eff6ff; --chip: #f4f4f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0c0e; --surface: #16161a; --text: #f4f4f5; --muted: #a1a1aa; --faint: #8b8b94;
+      --border: #27272a; --accent: #60a5fa; --accent-soft: #172033; --chip: #1f1f24;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  header { padding: 72px 0 40px; }
+  .eyebrow { font-size: 14px; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(34px, 6vw, 50px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .role { font-size: 20px; color: var(--muted); margin: 0 0 20px; }
+  .lead { font-size: 18px; max-width: 680px; margin: 0 0 28px; }
+  .meta { font-size: 14px; color: var(--faint); margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0c0c0e; } }
+  .btn svg { width: 17px; height: 17px; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 14px; white-space: nowrap; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  section { padding: 52px 0 8px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); margin: 0 0 22px; font-weight: 600; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 18px; }
+  .job-head .when { color: var(--faint); font-size: 14px; }
+  .job-head .org { color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card p:last-child { margin-bottom: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 12px; background: var(--chip); color: var(--muted); padding: 2px 8px; border-radius: 5px; }
+  .card.wide { grid-column: 1 / -1; }
+  .badge { display: inline-block; vertical-align: middle; margin-left: 8px; font: 500 12px/1 "JetBrains Mono", monospace; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 9px; }
+  .card p b { color: var(--text); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+  .flow .step { font-family: "JetBrains Mono", monospace; font-size: 13px; padding: 7px 11px; border-radius: 7px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); }
+  .flow .arrow { color: var(--faint); }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .steps .card { position: relative; padding-top: 44px; }
+  .steps .card::before { counter-increment: s; content: "0" counter(s); position: absolute; top: 16px; left: 20px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+  .note { color: var(--muted); max-width: 680px; }
+
+  .proj h3 a { color: var(--text); }
+  .proj h3 a:hover { color: var(--accent); }
+
+  .skills { display: grid; grid-template-columns: 160px 1fr; gap: 10px 20px; }
+  .skills dt { color: var(--faint); font-size: 14px; padding-top: 2px; }
+  .skills dd { margin: 0; }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 2px; } .skills dd { margin-bottom: 12px; } }
+
+  .edu li { margin-bottom: 8px; }
+  .edu { padding-left: 18px; margin: 0; }
+  .edu span { color: var(--faint); }
+
+  footer { margin-top: 56px; padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--faint); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow mono">Hi, I'm Jeremías 👋</p>
+    <h1>Jeremías Calvet</h1>
+    <p class="role">Full-Stack Software Engineer</p>
+    <p class="lead">I build and run production software for the Municipality of Río Grande, Argentina, from REST APIs and web apps to the Kubernetes platform they run on. I care about clean, maintainable systems and about understanding every line that ships.</p>
+    <p class="meta">Río Grande, Tierra del Fuego, Argentina · UTC−3 (full overlap with US Eastern time) · Spanish (native), English (C2)</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:jereecalvet@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Email
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/jeremias-calvet/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="https://github.com/jerecalvet" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#work">Work</a><a href="#ai">How I work with AI</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="work">
+  <h2>Work</h2>
+  <div class="job-head">
+    <div><h3>Software Developer</h3><span class="org">Municipality of Río Grande · Local government</span></div>
+    <span class="when mono">Sep 2021 – Present</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Municipal systems</h3>
+      <p>I build and maintain a wide range of web applications and REST APIs used by citizens and municipal staff. Examples include the Citizen Portal (registrations, appointments, complaints and municipal taxes).</p>
+      <div class="tags"><span class="tag">Java · Spring Boot</span><span class="tag">PHP · Symfony</span><span class="tag">Node.js · Sails.js</span><span class="tag">React · Next.js</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span></div>
+    </div>
+    <div class="card">
+      <h3>Identity verification (KYC)</h3>
+      <p>I built a custom identity-verification service linked to citizens' Keycloak accounts. It validates citizens against the national identity registry (RENAPER), and every connected application can then trust that the user's identity is verified.</p>
+      <div class="tags"><span class="tag">KYC</span><span class="tag">Keycloak</span><span class="tag">Node.js</span><span class="tag">MariaDB</span></div>
+    </div>
+    <div class="card wide">
+      <h3>Single sign-on for the whole municipality <span class="badge">Built before AI</span></h3>
+      <p>Many internal systems each had their own users and passwords. I owned the project end to end: I researched and compared authentication and authorization servers, chose Keycloak and integrated it across systems built with very different technologies. I also wrote custom Keycloak extensions (SPI providers and plugins) in Java.</p>
+      <p>On top of that, I built the custom login and account UI with Keycloakify, hand-coded pixel-perfect from the Figma designs. <a href="https://auth.riogrande.gob.ar/realms/portal-ciudadano/account" target="_blank" rel="noopener">See it live ↗</a></p>
+      <p><b>No AI involved, because it didn't exist yet.</b> This was before ChatGPT or GitHub Copilot were available. I learned OAuth2 and OpenID Connect from scratch through specs, documentation and a lot of trial and error. I did all the research myself and wrote every integration and the UI by hand. It's the work that taught me the most.</p>
+      <div class="tags"><span class="tag">Keycloak</span><span class="tag">OAuth2</span><span class="tag">OIDC</span><span class="tag">Symfony Security</span><span class="tag">Spring Security</span><span class="tag">NextAuth</span><span class="tag">Oracle APEX</span><span class="tag">Java SPI</span><span class="tag">Keycloakify</span></div>
+    </div>
+    <div class="card wide">
+      <h3>Production Kubernetes platform</h3>
+      <p>I designed and built the platform our applications run on. I provisioned the cluster with CloudStack Kubernetes Service and manage it entirely through GitOps. A release is a git tag:</p>
+      <div class="flow" aria-label="Delivery pipeline">
+        <span class="step">git tag</span><span class="arrow">→</span>
+        <span class="step">GitHub Actions builds image</span><span class="arrow">→</span>
+        <span class="step">GitOps repo updated</span><span class="arrow">→</span>
+        <span class="step">Argo CD syncs</span><span class="arrow">→</span>
+        <span class="step">running in the cluster</span>
+      </div>
+      <p>Sync waves order every rollout: databases first, then migrations, then apps, then ingress. Stateful services (PostgreSQL via CloudNativePG, MariaDB, Keycloak, Strapi, Meilisearch) run through operators and Helm. TLS is automated with cert-manager and Cloudflare DNS-01, and Prometheus and Grafana handle dashboards and alerting.</p>
+      <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Argo CD</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">cert-manager</span><span class="tag">ingress-nginx</span><span class="tag">CloudNativePG</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+    </div>
+    <div class="card">
+      <h3>Database changes, safely</h3>
+      <p>I design and evolve MySQL/MariaDB and PostgreSQL schemas. Every schema change ships as an automated migration job that runs before the new version goes live.</p>
+      <div class="tags"><span class="tag">Schema design</span><span class="tag">Migrations</span><span class="tag">Prisma</span></div>
+    </div>
+    <div class="card">
+      <h3>Reviews, tests and operations</h3>
+      <p>I review pull requests, write automated tests, integrate third-party APIs and webhooks, and run background jobs with queues. I also administer the on-premise Linux servers (SSH, systemd, Docker).</p>
+      <div class="tags"><span class="tag">Code review</span><span class="tag">JUnit 5</span><span class="tag">Jest</span><span class="tag">Playwright</span><span class="tag">Linux</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>How I work with AI</h2>
+  <p class="note">For most of my career I wrote code by hand, with Copilot autocomplete at most. Today I use Claude Code, GitHub Copilot and ChatGPT every day. I treat AI output like a pull request from a teammate: I read it, question it and test it. Nothing ships that I can't explain line by line.</p>
+  <div class="steps" style="margin-top:20px">
+    <div class="card"><h3>Define</h3><p>I write down the requirements and break the work into small, verifiable tasks.</p></div>
+    <div class="card"><h3>Plan</h3><p>I design the implementation plan together with the AI and challenge its assumptions.</p></div>
+    <div class="card"><h3>Delegate</h3><p>A coding agent implements each task, and I watch what it touches.</p></div>
+    <div class="card"><h3>Verify</h3><p>I review the diff, run the tests, check the behavior and send follow-up tasks until it's right.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">I planned and delivered the production GitOps platform above this way.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="note">Personal and academic projects outside work.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card wide proj">
+      <h3>Cartera: investment portfolio tracker</h3>
+      <p>Web app to track CEDEARs, bonds and other Argentine investments in pesos and dollars (MEP, CCL, official). It shows whether the gain came from the assets themselves or just from the exchange rate. Built spec-first: a design doc and an iteration plan for each phase, then implementation with AI agents and tests. In production for personal use (private repository).</p>
+      <div class="tags"><span class="tag">Next.js 16</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Prisma</span><span class="tag">Better Auth</span><span class="tag">Vitest</span><span class="tag">Vercel</span></div>
+    </div>
+    <div class="card proj">
+      <h3><a href="https://github.com/jerecalvet/BackendProyectoArgProg" target="_blank" rel="noopener">Portfolio REST API ↗</a></h3>
+      <p>REST API with JWT authentication, designed from an ER model and developed with Gitflow. Unit and integration tests run with JUnit 5, Mockito, REST Assured and Testcontainers, and the CI/CD pipeline runs every test before building the Docker image and deploying.</p>
+      <div class="tags"><span class="tag">Java 11</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">JPA</span><span class="tag">MySQL</span><span class="tag">Testcontainers</span></div>
+    </div>
+    <div class="card proj">
+      <h3><a href="https://github.com/jerecalvet/microservicios-tp" target="_blank" rel="noopener">Car dealership microservices ↗</a></h3>
+      <p>Five services (sales, stock, branches, vehicles, mechanics) behind service discovery. Sales check branch stock and fall back to a transfer from the central warehouse. The mechanics service checks a vehicle's warranty by querying the sales service.</p>
+      <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Cloud</span><span class="tag">Eureka</span><span class="tag">OpenFeign</span><span class="tag">PostgreSQL</span><span class="tag">MapStruct</span></div>
+    </div>
+    <div class="card proj">
+      <h3><a href="https://github.com/jerecalvet/devops-tp" target="_blank" rel="noopener">Events service ↗</a></h3>
+      <p>REST API with environment profiles and a CI workflow on every pull request. It deploys continuously, exposes Micrometer metrics to Prometheus and shows them in Grafana.</p>
+      <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">GitHub Actions</span><span class="tag">Prometheus</span></div>
+    </div>
+    <div class="card proj">
+      <h3>Learning in public</h3>
+      <p>Solutions and exercises from my Java training:</p>
+      <p><a href="https://github.com/jerecalvet/MOOC-2020-OOProgrammingWithJavaPartII" target="_blank" rel="noopener">University of Helsinki Java MOOC ↗</a><br>
+         <a href="https://github.com/jerecalvet/HeadFirstDesignPatterns" target="_blank" rel="noopener">Head First Design Patterns ↗</a><br>
+         <a href="https://github.com/jerecalvet/JetBrainsAcademy" target="_blank" rel="noopener">JetBrains Academy projects ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Java, PHP, JavaScript, TypeScript, SQL</dd>
+    <dt>Backend</dt><dd>Spring Boot, Spring Security, Spring Data JPA, Spring Cloud, Symfony, Laravel, Node.js, Sails.js, REST APIs</dd>
+    <dt>Frontend</dt><dd>React, Next.js, Vue.js, jQuery, Tailwind CSS, Bootstrap, HTML, CSS</dd>
+    <dt>Databases</dt><dd>MySQL, MariaDB, PostgreSQL, SQL Server, MongoDB, schema migrations</dd>
+    <dt>Cloud &amp; DevOps</dt><dd>Kubernetes, Helm, Argo CD, Docker, GitHub Actions, Apache CloudStack, Linux, AWS (basic)</dd>
+    <dt>Observability</dt><dd>Prometheus, Grafana</dd>
+    <dt>Security</dt><dd>OAuth2, OpenID Connect, Keycloak, OWASP, TLS</dd>
+    <dt>Testing</dt><dd>JUnit 5, Mockito, REST Assured, Testcontainers, Jest, Playwright, Storybook, TDD</dd>
+    <dt>AI tools</dt><dd>Claude Code, GitHub Copilot, ChatGPT</dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="edu">
+    <li><b>B.Sc. in Information Technology</b>, Universidad de Palermo <span>· in progress, 1 course remaining</span></li>
+    <li><b>Higher Technician in Systems Analysis</b>, CENT N° 35 “Prof. Julián Godoy” <span>· graduated</span></li>
+    <li><b>Java Programming MOOC</b>, University of Helsinki <span>· 2013 and 2020 editions</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <a href="mailto:jereecalvet@gmail.com">jereecalvet@gmail.com</a> · <a href="https://www.linkedin.com/in/jeremias-calvet/">LinkedIn</a> · <a href="https://github.com/jerecalvet">GitHub</a>
+</div></footer>
+
+</body>
+</html>
